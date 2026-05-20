@@ -27,8 +27,8 @@ Set environment variables (recommended) or edit src/main/resources/application.p
 Run locally
 1. Create DB (if needed);
 2. Run docker
-   docker run --name db-api -e POSTGRES_USER=root -e POSTGRES_PASSWORD=password -d postgres -p 5432:5432
-   docker exec -it db-api createdb -U root my-api
+   - docker run --name db-api -e POSTGRES_USER=root -e POSTGRES_PASSWORD=password -d postgres -p 5432:5432
+   - docker exec -it db-api createdb -U root my-api
 3. Build and run:
    - mvn spring-boot:run
    or
