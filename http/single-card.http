@@ -1,0 +1,27 @@
+### Variables
+@host = http://localhost:8080
+@username = admin
+@password = admin123
+
+### 1) Login to get JWT token
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "{{username}}",
+  "password": "{{password}}"
+}
+> {% client.global.set("token", response.body.access_token); %}
+
+### 2) Insert a single card number
+POST {{host}}/cards
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "number": "4456897999999999"
+}
+
+### 3) Check if card exists
+GET {{host}}/cards/exists?number=4456897999999999
+Authorization: Bearer {{token}}

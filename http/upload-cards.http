@@ -1,0 +1,29 @@
+### Variables
+@host = http://localhost:8080
+@username = admin
+@password = admin123
+
+### 1) Login to get JWT token
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "{{username}}",
+  "password": "{{password}}"
+}
+> {% client.global.set("token", response.body.access_token); %}
+
+### 2) Upload a TXT file with multiple cards
+POST {{host}}/cards/upload
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="cards.txt"
+Content-Type: text/plain
+
+4456897999999999
+5555555555554444
+4012888888881881
+
+--WebAppBoundary--
